@@ -11,7 +11,7 @@ namespace GymManagementSystem
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -24,9 +24,16 @@ namespace GymManagementSystem
 
             builder.Services.AddScoped <IPlanRepository , PlanRepository>();
             builder.Services.AddScoped<IMemberShipRepository, MemberShipRepository>();
+            
             builder.Services.AddScoped<IPlanServics , PlanService>();
             builder.Services.AddScoped<IMemberRepository ,MemberRepository>();
             builder.Services.AddScoped<IMemberService, MemberService>();
+            builder.Services.AddScoped(typeof(IGenaricRepository<>), typeof(GenaricRepository<>));
+            builder.Services.AddScoped<ITrainerRepository ,TrainerRepository>();
+            builder.Services.AddScoped<ITrainerService ,TrainerService>();
+            builder.Services.AddScoped<ISessionsRepository, SessionsRepository>();
+            builder.Services.AddScoped<IMemberShipService, MemberShipService>();
+
             builder.Services.AddAutoMapper(config =>
             {
                 config.AddProfile(new MappingProfile());
@@ -38,6 +45,7 @@ namespace GymManagementSystem
             });
 
             var app = builder.Build();
+           await app.MigrateAndSeedAsync();
 
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
