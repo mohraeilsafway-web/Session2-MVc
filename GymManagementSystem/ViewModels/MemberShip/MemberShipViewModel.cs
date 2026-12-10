@@ -2,6 +2,7 @@
 {
     public class MemberShipViewModel
     {
+        public int Id { get; set; }
         public int MemberId { get; set; }
         public string MemberName { get; set; } = default!;
         public string PlaneName { get; set; } = default!;

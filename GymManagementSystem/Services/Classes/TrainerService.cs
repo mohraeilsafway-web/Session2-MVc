@@ -12,13 +12,16 @@ namespace GymManagementSystem.Services.Classes
     {
         private readonly ITrainerRepository _trainerRepo;
         private readonly IMapper _mapper;
-        private readonly ISessionsRepository _sessionsRepo;
-
-        public TrainerService(ITrainerRepository trainerRepo, IMapper mapper,ISessionsRepository sessionsRepo)
+        private readonly ISessionRepository _sessionsRepo;
+     
+        private const string PhotosFolder = "TrainersPictures";
+        public TrainerService(ITrainerRepository trainerRepo, IMapper mapper, ISessionRepository sessionsRepo)
+                              
         {
             _trainerRepo = trainerRepo;
             _mapper = mapper;
             _sessionsRepo = sessionsRepo;
+           
         }
 
         public async Task<bool> CreateTrainerAsync(CreateTrainerViewModel model, CancellationToken ct = default)
@@ -32,14 +35,19 @@ namespace GymManagementSystem.Services.Classes
             var isEmailExists = await _trainerRepo.AnyAsync(M => M.Email == model.Email, ct);
             if (isEmailExists)
                 return false;
+
+            
+
             var trainer = _mapper.Map<Trainer>(model);
+            
             var result = await _trainerRepo.AddAsync(trainer, ct);
+            
             return result > 0;
         }
 
         public async Task<bool> DeleteTrainerAsync(int id, CancellationToken ct = default)
         {
-            var trainer = await _trainerRepo.FirsrOrDefaultAsync(T => T.Id == id, true, ct);
+            var trainer = await _trainerRepo.FirstOrDefaultAsync(T => T.Id == id, true, ct);
             if (trainer is null)
                 return false;
 
@@ -70,13 +78,13 @@ namespace GymManagementSystem.Services.Classes
 
         public async Task<EditTrainerViewModel?> GetTrainerToUpdateAsync(int id, CancellationToken ct = default)
         {
-            var trainer = await _trainerRepo.FirsrOrDefaultAsync(M => M.Id == id, false, ct);
+            var trainer = await _trainerRepo.FirstOrDefaultAsync(M => M.Id == id, false, ct);
             return trainer is null ? null : _mapper.Map<EditTrainerViewModel>(trainer);
         }
 
         public async Task<bool> UpdateTrainerAsync(int id, EditTrainerViewModel model, CancellationToken ct = default)
         {
-            var trainer = await _trainerRepo.FirsrOrDefaultAsync(T=> T.Id == id, true, ct);
+            var trainer = await _trainerRepo.FirstOrDefaultAsync(T=> T.Id == id, true, ct);
             if (trainer is null)
                 return false;
 

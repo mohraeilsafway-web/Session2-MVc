@@ -32,7 +32,7 @@ namespace GymManagementSystem.repository.classes
             return await SaveAsync(ct);
         }
 
-        public async Task<T?> FirsrOrDefaultAsync(Expression<Func<T, bool>> predicate, bool tracking, CancellationToken ct)
+        public async Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, bool tracking, CancellationToken ct)
         {
 
             return await (tracking ? _dbContext.Set<T>().FirstOrDefaultAsync(predicate, ct) : _dbContext.Set<T>().AsNoTracking().FirstOrDefaultAsync(predicate, ct));

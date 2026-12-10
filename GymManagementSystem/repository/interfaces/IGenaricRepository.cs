@@ -8,7 +8,7 @@ namespace GymManagementSystem.repository.interfaces
         Task<IEnumerable<T>> GetAllAsync(CancellationToken ct = default);
         Task<bool> AnyAsync(Expression<Func<T, bool>> predicate, CancellationToken ct);
         Task<int> AddAsync(T entity, CancellationToken ct = default);
-        Task<T?> FirsrOrDefaultAsync(Expression<Func<T, bool>> predicate, bool tracking, CancellationToken ct);
+        Task<T?> FirstOrDefaultAsync(Expression<Func<T, bool>> predicate, bool tracking, CancellationToken ct);
         Task<int> UpdateAsync(CancellationToken ct = default);
         Task<int> DeleteAsync(T entity, CancellationToken ct = default);
     }

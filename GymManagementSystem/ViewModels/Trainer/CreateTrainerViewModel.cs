@@ -5,6 +5,7 @@ namespace GymManagementSystem.ViewModels.Trainer
 {
     public class CreateTrainerViewModel
     {
+       
         [Required(ErrorMessage = "Name is required")]
         [StringLength(50, MinimumLength = 2, ErrorMessage = "Name must be between 2 and 50 char")]
         [RegularExpression(@"^[a-zA-Z\s]+$", ErrorMessage = "Name can only contain letters and spaces")]
