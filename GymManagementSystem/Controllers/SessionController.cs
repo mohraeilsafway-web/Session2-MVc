@@ -4,11 +4,13 @@ using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.MemberShip;
 using GymManagementSystem.ViewModels.Sessions;
 using GymManagementSystem.ViewModels.Trainer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace GymManagementSystem.Controllers
 {
+    [Authorize(Roles ="SuperAdmin")]
     public class SessionController : Controller
     {
         private readonly ISessionService _sessionService;

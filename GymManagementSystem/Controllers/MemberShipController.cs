@@ -1,11 +1,13 @@
 ﻿using GymManagementSystem.Services.Classes;
 using GymManagementSystem.Services.Interfaces;
 using GymManagementSystem.ViewModels.MemberShip;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace GymManagementSystem.Controllers
 {
+    [Authorize]
     public class MemberShipController : Controller
     {
         private readonly IMemberShipService _memberShipService;

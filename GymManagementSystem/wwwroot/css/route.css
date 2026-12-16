@@ -1452,6 +1452,7 @@ textarea.input-r {
     padding: 16px;
     cursor: pointer;
     background: #fbfcfe;
+    position: relative;
 }
 
     .photo-drop:hover {
@@ -1474,9 +1475,6 @@ textarea.input-r {
         color: var(--muted);
     }
 
-.photo-drop {
-    position: relative;
-}
     /* visually hidden (not display:none) so jQuery Validate still checks it */
     .photo-drop input {
         position: absolute;
@@ -1747,32 +1745,7 @@ textarea.input-r {
     }
 
     .session-row {
-        grid-template-columns: 60px 1fr;
-    }
-
-    .session-side {
-        grid-column: 1 / -1;
-        justify-content: space-between;
-    }
-
-    .date-block {
-        width: 60px;
-    }
-
-    .page-title {
-        font-size: 24px;
-    }
-
-    .hero::after {
-        display: none;
-    }
-
-    .tabs {
-        width: 100%;
-        overflow-x: auto;
-    }
-
-    .search {
-        max-width: none;
+        grid-template-columns: 1fr;
+        gap: 12px;
     }
 }
